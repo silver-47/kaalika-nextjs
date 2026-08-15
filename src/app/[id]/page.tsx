@@ -2,6 +2,27 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { client, urlFor } from "../../sanity/client";
+import type { Metadata } from "next";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const product = await client.fetch(
+    '*[_type == "product" && _id == $id][0] { title, description }',
+    { id },
+    { next: { revalidate: 60 } },
+  );
+
+  if (!product) return {};
+
+  return {
+    title: `${product.title} | Kaalika`,
+    description: product.description,
+  };
+}
 
 export default async function Page({
   params,
@@ -9,9 +30,11 @@ export default async function Page({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const product = await client.fetch('*[_type == "product" && _id == $id][0]', {
-    id,
-  });
+  const product = await client.fetch(
+    '*[_type == "product" && _id == $id][0] { title, price, description, image, "lqip": image.asset->metadata.lqip }',
+    { id },
+    { next: { revalidate: 60 } },
+  );
 
   if (!product) {
     notFound();
@@ -49,8 +72,10 @@ export default async function Page({
               priority
               fetchPriority="high"
               className="object-cover"
-              alt={product.title}
+              alt={product.title || "Product image"}
               src={urlFor(product.image).auto("format").url()}
+              placeholder={product.lqip ? "blur" : "empty"}
+              blurDataURL={product.lqip}
               sizes="(max-width: 1280px) 100vw, 1280px"
             />
           )}

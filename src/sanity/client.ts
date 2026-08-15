@@ -5,11 +5,11 @@ export const client = createClient({
   projectId: "5hf4jmwr",
   dataset: "production",
   apiVersion: "2026-05-15",
-  useCdn: false,
+  useCdn: true,
 });
 
 const builder = createImageUrlBuilder(client);
 
-export function urlFor(source: any) {
+export function urlFor(source: Parameters<typeof builder.image>[0]) {
   return builder.image(source);
 }

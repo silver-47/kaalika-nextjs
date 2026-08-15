@@ -5,11 +5,13 @@ import "./globals.css";
 const ebGaramond = EB_Garamond({
   variable: "--font-eb-garamond",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const workSans = Work_Sans({
   variable: "--font-work-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -28,7 +30,6 @@ export default function RootLayout({
       lang="en"
       className={`${ebGaramond.variable} ${workSans.variable} h-full antialiased`}
     >
-      <head></head>
       <body className="min-h-screen flex flex-col bg-[#fff8f5] text-foreground font-serif text-base antialiased pt-16 selection:bg-[#e1d8d4]">
         <header className="fixed top-0 w-full z-50 bg-[#fff8f5]/80 backdrop-blur-md flex items-center px-4 h-16 transition-transform justify-center">
           <div className="max-w-7xl mx-auto w-full flex items-center justify-center px-4 md:px-12 h-full">

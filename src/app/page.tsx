@@ -4,7 +4,9 @@ import { client, urlFor } from "../sanity/client";
 
 export default async function Page() {
   const products = await client.fetch(
-    `*[_type == "product"] | order(createdAt desc)`,
+    `*[_type == "product"] { _id, title, price, image, "lqip": image.asset->metadata.lqip } | order(createdAt desc)`,
+    {},
+    { next: { revalidate: 60 } },
   );
   return (
     <main className="grow flex flex-col w-full max-w-7xl mx-auto px-4 md:px-12">
@@ -45,6 +47,7 @@ export default async function Page() {
 
       <section className="pb-20 w-full">
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+          {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
           {products.map((product: any, index: number) => (
             <Link href={`/${product._id}`} key={product._id} className="block">
               <article className="bg-white rounded-xl shadow-sm overflow-hidden flex flex-col group cursor-pointer h-full border border-border/50 hover:shadow-lg transition-shadow duration-300">
@@ -56,6 +59,8 @@ export default async function Page() {
                       className="object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out"
                       alt={product.title || "Product image"}
                       src={urlFor(product.image).auto("format").url()}
+                      placeholder={product.lqip ? "blur" : "empty"}
+                      blurDataURL={product.lqip}
                       sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
                     />
                   )}
