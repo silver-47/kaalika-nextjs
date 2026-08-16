@@ -4,7 +4,7 @@ import { client, urlFor } from "../sanity/client";
 
 export default async function Page() {
   const products = await client.fetch(
-    `*[_type == "product"] { _id, title, price, image, "lqip": image.asset->metadata.lqip } | order(createdAt desc)`,
+    `*[_type == "product"] | order(orderRank) { _id, title, price, image, "lqip": image.asset->metadata.lqip }`,
     {},
     { next: { revalidate: 60 } },
   );
