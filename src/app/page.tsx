@@ -10,7 +10,7 @@ export default async function Page() {
   );
   return (
     <main className="max-w-7xl mx-auto px-4 md:px-12">
-      <section className="py-12 md:py-20 flex flex-col items-center text-center border-b border-border">
+      <section className="pt-9 md:pt-11 pb-12 md:pb-20 flex flex-col items-center text-center border-b border-border">
         <h1 className="text-5xl tracking-tight mb-6 text-secondary text-balance">
           Welcome to Kaalika
         </h1>

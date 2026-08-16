@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { EB_Garamond, Work_Sans } from "next/font/google";
 import "./globals.css";
 
@@ -31,14 +32,18 @@ export default function RootLayout({
       lang="en"
       className={`${ebGaramond.variable} ${workSans.variable} antialiased`}
     >
-      <body className="min-h-screen flex flex-col bg-[#fff8f5] text-foreground font-serif pt-16 selection:bg-[#e1d8d4]">
-        <header className="fixed top-0 w-full z-50 bg-[#fff8f5]/80 backdrop-blur-md h-16">
-          <div className="max-w-7xl mx-auto grid place-items-center px-4 md:px-12 h-full">
-            <Link
-              href="/"
-              className="text-2xl font-medium tracking-widest text-primary hover:text-secondary transition-colors"
-            >
-              KAALIKA
+      <body className="min-h-screen flex flex-col bg-[#fff8f5] text-foreground font-serif pt-16 md:pt-24 selection:bg-[#e1d8d4]">
+        <header className="fixed top-0 w-full z-50 bg-[#fff8f5]/80 backdrop-blur-md h-16 md:h-24">
+          <div className="max-w-7xl mx-auto flex items-center justify-center px-4 md:px-12 py-2 md:py-6 h-full">
+            <Link href="/">
+              <Image 
+                src="/kaalika-logo.svg" 
+                alt="Kaalika Logo" 
+                width={300} 
+                height={100} 
+                className="h-10 md:h-12 w-auto object-contain"
+                priority
+              />
             </Link>
           </div>
         </header>
